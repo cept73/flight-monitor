@@ -1,0 +1,10 @@
+{
+  "name": "flight-monitor-parser",
+  "version": "1.0.0",
+  "description": "Puppeteer scripts for flight price parsing",
+  "dependencies": {
+    "puppeteer": "^21.6.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  }
+}

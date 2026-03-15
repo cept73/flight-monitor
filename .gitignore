@@ -1,0 +1,35 @@
+/vendor/
+/node_modules/
+/.env
+/.env.backup
+/.env.production
+/.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+/.fleet
+/.idea
+/.vscode
+
+# Laravel
+/storage/*.key
+/storage/pids
+/storage/logs/*.log
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/storage/app/charts/*.png
+
+# Database
+/database/database.sqlite
+/database/*.sqlite
+
+# Temporary files
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
