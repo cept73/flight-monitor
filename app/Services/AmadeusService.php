@@ -7,18 +7,42 @@ use App\Models\Route;
 
 class AmadeusService
 {
-    private Amadeus $amadeus;
-    
+    private ?Amadeus $amadeus = null;
+    private readonly bool $isEnabled;
+
     public function __construct()
     {
-        $this->amadeus = Amadeus::builder(
-            config('services.amadeus.key'),
-            config('services.amadeus.secret')
-        )->build();
+        $key = config('services.amadeus.key');
+        $secret = config('services.amadeus.secret');
+
+        $this->isEnabled = !empty($key) && !empty($secret);
+
+        if ($this->isEnabled) {
+            try {
+                $this->amadeus = Amadeus::builder($key, $secret)->build();
+            } catch (\Throwable $e) {
+                \Log::warning('Amadeus initialization failed: ' . $e->getMessage());
+                $this->isEnabled = false;
+            }
+        } else {
+            \Log::info('Amadeus API is disabled (no credentials configured). Using parsers only.');
+        }
+    }
+
+    /**
+     * Проверить, доступен ли Amadeus API
+     */
+    public function isEnabled(): bool
+    {
+        return $this->isEnabled && $this->amadeus !== null;
     }
 
     public function searchFlights(Route $route): array
     {
+        if (!$this->isEnabled()) {
+            return [];
+        }
+
         $departureDate = now()->addDays(7)->format('Y-m-d');
         $returnDate = now()->addDays(14)->format('Y-m-d');
 
@@ -53,7 +77,7 @@ class AmadeusService
         }
 
         usort($offers, function ($a, $b) {
-            return (float)($a['price']['total'] ?? PHP_INT_MAX) 
+            return (float)($a['price']['total'] ?? PHP_INT_MAX)
                 <=> (float)($b['price']['total'] ?? PHP_INT_MAX);
         });
 

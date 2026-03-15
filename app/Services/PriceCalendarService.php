@@ -114,12 +114,14 @@ class PriceCalendarService
         $offers = [];
 
         // Пробуем Amadeus
-        try {
-            $amadeusData = $this->amadeus->searchFlights($tempRoute);
-            $amadeusOffers = $this->collector->convertAmadeusResponse($amadeusData, $tempRoute);
-            $offers = array_merge($offers, $amadeusOffers);
-        } catch (\Throwable $e) {
-            // Логируем но не прерываем
+        if ($this->amadeus->isEnabled()) {
+            try {
+                $amadeusData = $this->amadeus->searchFlights($tempRoute);
+                $amadeusOffers = $this->collector->convertAmadeusResponse($amadeusData, $tempRoute);
+                $offers = array_merge($offers, $amadeusOffers);
+            } catch (\Throwable $e) {
+                // Логируем но не прерываем
+            }
         }
 
         // Пробуем парсеры (не все поддерживают поиск по конкретной дате)

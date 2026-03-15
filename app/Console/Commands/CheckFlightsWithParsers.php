@@ -60,7 +60,12 @@ class CheckFlightsWithParsers extends Command
 
         $source = $this->option('source') ?? 'all';
         $mode = $this->option('mode') ?? 'immediate';
-        
+
+        // Показываем статус Amadeus
+        if (!$this->amadeus->isEnabled()) {
+            $this->warn('Amadeus API is disabled (no credentials configured)');
+        }
+
         $this->info("Checking {$routes->count()} routes (source: {$source}, mode: {$mode})...");
 
         foreach ($routes as $route) {
