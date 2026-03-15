@@ -12,6 +12,7 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+/.well-known
 
 # Laravel
 /storage/*.key
