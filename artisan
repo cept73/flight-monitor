@@ -5,7 +5,7 @@ define('LARAVEL_START', microtime(true));
 
 require __DIR__.'/vendor/autoload.php';
 
-$app = new Illuminate\Foundation\Application(__DIR__);
+$app = require_once __DIR__.'/bootstrap/app.php';
 
 $app->singleton(
     Illuminate\Contracts\Console\Kernel::class,
